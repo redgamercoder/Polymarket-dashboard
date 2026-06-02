@@ -1,0 +1,19 @@
+{
+  "name": "polymarket-dashboard",
+  "version": "1.0.0",
+  "description": "A Polymarket betting dashboard: search markets, add them to a personal dashboard, track your bets, odds, volume and filter them.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "license": "MIT"
+}

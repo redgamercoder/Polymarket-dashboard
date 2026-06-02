@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polymarket Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <h1>Polymarket Dashboard</h1>
+    </div>
+    <nav class="tabs">
+      <button class="tab is-active" data-view="explore">Explore</button>
+      <button class="tab" data-view="dashboard">
+        My Dashboard <span class="badge" id="dash-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ============ EXPLORE VIEW ============ -->
+    <section id="view-explore" class="view is-active">
+      <div class="search-row">
+        <div class="search-field">
+          <span class="search-icon">🔎</span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search markets — e.g. election, bitcoin, fed rate…"
+            autocomplete="off"
+          />
+        </div>
+        <select id="explore-sort" class="select">
+          <option value="volume-desc">Highest volume</option>
+          <option value="volume-asc">Lowest volume</option>
+          <option value="liquidity-desc">Highest liquidity</option>
+          <option value="liquidity-asc">Lowest liquidity</option>
+          <option value="ending-soon">Ending soon</option>
+          <option value="ending-late">Ending latest</option>
+        </select>
+      </div>
+
+      <p class="hint" id="explore-status">Loading top markets…</p>
+      <div id="explore-grid" class="grid"></div>
+    </section>
+
+    <!-- ============ MY DASHBOARD VIEW ============ -->
+    <section id="view-dashboard" class="view">
+      <div class="dash-header">
+        <div class="stats" id="dash-stats"></div>
+        <div class="dash-controls">
+          <select id="dash-filter" class="select">
+            <option value="all">All saved markets</option>
+            <option value="ending-soon">Ending soon</option>
+            <option value="highest-bet">My highest bet</option>
+            <option value="highest-volume">Highest volume</option>
+            <option value="lowest-volume">Lowest volume</option>
+            <option value="highest-liquidity">Highest liquidity</option>
+          </select>
+          <button id="refresh-btn" class="btn-ghost" title="Refresh odds & volume">↻ Refresh</button>
+        </div>
+      </div>
+
+      <p class="hint" id="dash-status"></p>
+      <div id="dash-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- ============ BET MODAL ============ -->
+  <div id="bet-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h3 id="bet-modal-title">Place your bet</h3>
+      <p id="bet-modal-q" class="modal-q"></p>
+      <label class="field">
+        <span>Outcome</span>
+        <select id="bet-outcome" class="select"></select>
+      </label>
+      <label class="field">
+        <span>Amount you bet (USD)</span>
+        <input id="bet-amount" type="number" min="0" step="0.01" placeholder="0.00" />
+      </label>
+      <div class="modal-actions">
+        <button id="bet-cancel" class="btn-ghost">Cancel</button>
+        <button id="bet-save" class="btn-primary">Save to dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
