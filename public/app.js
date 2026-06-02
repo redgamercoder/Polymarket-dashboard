@@ -2,7 +2,13 @@
  * Polymarket Dashboard — frontend
  * Saved markets + bets live in localStorage so your dashboard
  * persists across reloads without any login.
+ *
+ * Market data is fetched straight from the Polymarket Gamma API
+ * in the browser (see polymarket.js), so this works as a pure
+ * static site — no backend required.
  * ============================================================ */
+
+import { searchMarkets, marketsById } from "./polymarket.js";
 
 const STORE_KEY = "pmd:savedMarkets";
 
@@ -42,16 +48,6 @@ function timeLeft(endDate) {
   return `${hours}h ${mins}m left`;
 }
 
-/* ---------------- API ---------------- */
-async function apiGet(url) {
-  const res = await fetch(url);
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(body.detail || body.error || `Request failed (${res.status})`);
-  }
-  return res.json();
-}
-
 /* ============================================================
  * EXPLORE VIEW
  * ============================================================ */
@@ -71,8 +67,7 @@ async function loadExplore() {
   const sort = $exploreSort.value;
   $exploreStatus.textContent = search ? `Searching “${search}”…` : "Loading top markets…";
   try {
-    const params = new URLSearchParams({ search, sort, limit: "48" });
-    const { markets, count } = await apiGet(`/api/markets?${params}`);
+    const { markets, count } = await searchMarkets({ search, sort, limit: 48 });
     exploreMarkets = markets;
     $exploreStatus.textContent = search
       ? `${count} market${count === 1 ? "" : "s"} match “${search}”`
@@ -278,7 +273,7 @@ async function refreshDashboard() {
   if (!ids.length) return;
   $dashStatus.textContent = "Refreshing live odds…";
   try {
-    const { markets } = await apiGet(`/api/markets/by-id?ids=${encodeURIComponent(ids.join(","))}`);
+    const markets = await marketsById(ids);
     for (const m of markets) {
       if (saved[m.id]) {
         saved[m.id].outcomes = m.outcomes;
@@ -353,7 +348,7 @@ function esc(str) {
 }
 function errorState(msg) {
   return `<div class="empty"><div class="big">⚠️</div>${esc(msg)}<br/>
-    <span style="font-size:13px">Check your connection or POLYMARKET_GAMMA_URL in .env.</span></div>`;
+    <span style="font-size:13px">Check your internet connection and that gamma-api.polymarket.com is reachable.</span></div>`;
 }
 
 /* ---------------- Boot ---------------- */
